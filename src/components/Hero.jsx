@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react'
 function Hero({ name, job, description }) {
   const [displayedJob, setDisplayedJob] = useState('')
 
+  const base = import.meta.env.BASE_URL
+
   useEffect(() => {
     let index = 0
 
@@ -45,7 +47,7 @@ function Hero({ name, job, description }) {
 
           <a
             className="button button-secondary"
-            href="/cv/CV-Asma-Gzara.pdf"
+            href={`${base}cv/CV-Asma-Gzara.pdf`}
             download
           >
             Télécharger mon CV ↓
@@ -56,7 +58,7 @@ function Hero({ name, job, description }) {
       <div className="hero-visual">
         <div className="hero-orbit" />
         <img
-          src="/images/profile.jpg"
+          src={`${base}images/profile.jpg`}
           alt={`Photo de ${name}`}
         />
       </div>
